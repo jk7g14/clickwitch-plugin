@@ -3,7 +3,7 @@ interface:
   short_description: "Generate, save and merge ClickWitch detail-page images"
   icon_small: "./assets/logo-512.png"
   icon_large: "./assets/logo-512.png"
-  brand_color: "#FE5000"
+  brand_color: "#4624FF"
   default_prompt: "Use $generate-detail-page-images to generate images for this ClickWitch run."
 
 dependencies:
