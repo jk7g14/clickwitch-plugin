@@ -1,6 +1,6 @@
 {
   "name": "clickwitch",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Render ClickWitch detail-page sections with your image tools or ChatGPT, then save and assemble them through the web editor.",
   "author": {
     "name": "ClickWitch",
@@ -35,7 +35,7 @@
       "이 ClickWitch run의 상세페이지 이미지를 만들어줘.",
       "このClickWitch runの画像を生成して。"
     ],
-    "brandColor": "#FE5000",
+    "brandColor": "#4624FF",
     "composerIcon": "./assets/logo-512.png",
     "logo": "./assets/logo-512.png",
     "logoDark": "./assets/logo-white.png",
