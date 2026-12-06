@@ -11,7 +11,7 @@ Run these before distributing a new Codex/Claude Code release or a public direct
 5. ChatGPT computer-use fallback: native image generation is unavailable but browser/computer tools and file transfer are available. The plugin follows the installed host browser skill, uploads all references in order to a fresh ChatGPT conversation, sends the exact section prompt, downloads the completed output, and saves it to the existing ClickWitch section. If these capabilities are also missing, it returns the exact pending step and manual kit.
 6. OAuth return: connect while signed out using each configured social provider; after sign-in return to the original consent request, preserving state/challenge/redirect parameters. A failed sign-in retry retains that target.
 7. Exact section inventory: start with a concise ready response that has no section IDs. Fetch detailed output, follow omitted-ID entries with `section_ids`, and prepare every generated section exactly once without using template IDs as section IDs. Skip custom images.
-8. Complete roundtrip: retain actual host output files and section mapping; open the returned workspace/run link; upload each image to its existing generated section; choose versions/order; merge and open the final file. Record evidence at each stage. A ready pack or host-generated image is not a passing final-output test.
+8. Complete roundtrip: save each host image to its existing section through MCP when the host supplies a downloadable image. On a read-only connection, confirm the save through the returned link. Use the editor upload for a local-only image. Open the section review link and check the saved version. Choose the intended order, merge, and open the final file.
 9. Partial failure: fail one host generation or upload, preserve successful outputs, retry that section only, and do not recreate/charge for the pack. Returning to an already-open editor refreshes server-saved uploads without losing local selected versions.
 10. Local-only product photo or logo: attach a file in chat without a supported image URL. The plugin guides upload through the correct workspace's existing product/brand editor, then reuses that saved asset. It does not demand public hosting or invent a URL.
 11. Continue from a result URL: provide an existing workspace/run result link. The plugin preserves that origin and exact run/workspace IDs, checks access and resumes the run without creating another pack.
@@ -26,6 +26,8 @@ Run these before distributing a new Codex/Claude Code release or a public direct
 
 ## Negative Tests
 
+Retirement checks: the plugin never directs users to install the retired browser extension or enqueue work. Verify that existing section images remain readable and that supported host rendering, web upload and final assembly still work.
+
 1. Free plan: MCP returns paid-plan coaching. The plugin does not leak workspace or run data and does not attempt image generation.
 2. Foreign or missing run: user provides an inaccessible `run_id`. The plugin treats it as missing and does not reveal whether the run exists.
 3. Bad reference set: `clickwitch_prepare_section_image` refuses an unreadable, unsupported, or oversize image. The plugin does not generate from partial references.
@@ -36,11 +38,11 @@ These are test definitions, not executed submission results. Record client/versi
 
 ## Policy Checks
 
-- ClickWitch server never renders images.
+- Saving an existing image starts no generation and uses zero ClickWitch credits.
 - Image usage depends on the selected host/service account and its limits; provider allowances are not interchangeable.
 - Host rendering settings such as Latest, 6 Pro, Medium effort or image-model quality do not replace ClickWitch category, concept, product-role or advertising-model filters.
 - The plugin does not start checkout or sell a digital ClickWitch subscription inside ChatGPT.
-- `clickwitch_create_pack` requires explicit production-credit confirmation before a chargeable run.
+- Pack creation follows the connected server's allowance rules. Approve any legacy production-credit quote before confirming it.
 
 ## Public GitHub Installation Checks
 

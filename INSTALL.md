@@ -2,7 +2,15 @@
 
 This guide is for an agent asked to install the ClickWitch plugin. Public source: `https://github.com/jk7g14/clickwitch-plugin`. Marketplace name: `clickwitch`. Plugin selector: `clickwitch@clickwitch`.
 
-Install only in the host the user is currently using: **Codex** or **Claude Code**. Do not install both because both CLIs happen to be present. Use the current conversation's host context; if it is unavailable, ask which host is intended before changing settings. Follow the host's normal permissions and organization policies. Do not alter those policies, expose credentials, or install another runtime to get around a missing capability.
+For **Codex** or **Claude Code**, install the plugin in the host the user is using. Reuse the current host's organization and permission settings. Confirm the intended host before changing settings if the current conversation does not identify it.
+
+## Connect from ChatGPT or Claude
+
+If you use ChatGPT or Claude without the CLI, add the remote ClickWitch MCP server at `https://clickwitch.ai/api/mcp` using your host's custom connection settings. Sign in to ClickWitch through the host. Reuse an existing connection to the same endpoint. [ChatGPT custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server) · [Claude custom connector](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+
+In a conversation with the connection enabled, ask to save an existing image to the intended ClickWitch section. Give the agent the result link and section title. In ChatGPT, select a file when the host offers a picker. In Claude, provide a direct HTTPS image link if you have one. A Claude custom connector cannot send chat files through Claude's file-transfer feature. [Claude custom connector limits](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+
+If the host returns a save link, open it and confirm in your signed-in ClickWitch account. If it returns a section review link without a file, upload the image in that section. Saving an existing image costs zero ClickWitch credits.
 
 ## 1. Check the current host and existing installation
 
@@ -60,9 +68,9 @@ OAuth requires the user's own ClickWitch sign-in and consent. Use the host-suppo
 
 ## 4. Verify without producing content
 
-After activation, inspect the actual available tools. Look for the ClickWitch plugin's skill and connected MCP tools, including `clickwitch_get_quota` and `clickwitch_prepare_section_image`; host-qualified tool names may differ. When the quota tool is available and authenticated, call it once as a read-only connection check. Do not create a pack, generate an image, import a product, upload a file or merge a page during installation.
+After activation, look for the installed skill and the connected MCP tools. Check the connection with one read-only `clickwitch_get_account` call, or `clickwitch_get_quota` on a legacy connection. Check whether the tool list includes `clickwitch_prepare_section_image_save` and, for a connection with write access, `clickwitch_save_section_image`. Some hosts qualify tool names. During installation, limit verification to this read-only check and tool discovery.
 
-A Free-plan coaching response can verify connection while showing that operational tools require Pro/Growth. Record missing capabilities or authentication precisely. Tool discovery alone proves availability, not a working authenticated account; a successful quota response does not prove image generation or saved/merged completion.
+Record whether the account read succeeded, and which save tools the host exposes. Account connection, file transfer, and a completed save each require their own verification.
 
 Report:
 
