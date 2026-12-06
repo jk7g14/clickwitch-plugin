@@ -3,11 +3,14 @@
   "owner": {
     "name": "ClickWitch"
   },
+  "metadata": {
+    "description": "ClickWitch tools for creating and reviewing e-commerce detail pages."
+  },
   "plugins": [
     {
       "name": "clickwitch",
       "source": "./plugins/clickwitch",
-      "version": "0.2.4"
+      "version": "1.0.0"
     }
   ]
 }
